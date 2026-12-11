@@ -178,6 +178,11 @@
         android:layout_marginBottom="1mm"
         />
 
+    <!-- Emv Info -->
+    <include
+        android:id="@+id/include_emv_info"
+        layout="@layout/layout_h_emv_info" />
+
     <!-- Refunded -->
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tv_refunded"
