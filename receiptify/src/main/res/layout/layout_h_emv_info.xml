@@ -246,13 +246,12 @@
             android:id="@+id/container_mid_iad_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/container_mid_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.9"
                 android:orientation="horizontal">
 
                 <TextView
@@ -273,11 +272,10 @@
 
             <LinearLayout
                 android:id="@+id/container_iad_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.1"
                 android:orientation="horizontal"
-                android:gravity="end">
+                android:gravity="start">
 
                 <TextView
                     android:id="@+id/tv_iad_label"
@@ -291,7 +289,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="2.5mm"
-                    android:gravity="end"
+                    android:gravity="start"
                     tools:text="06010A03640002" />
             </LinearLayout>
         </LinearLayout>
@@ -301,13 +299,12 @@
             android:id="@+id/container_tid_tsi_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/container_tid_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:orientation="horizontal">
 
                 <TextView
@@ -328,11 +325,10 @@
 
             <LinearLayout
                 android:id="@+id/container_tsi_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:orientation="horizontal"
-                android:gravity="end">
+                android:gravity="start">
 
                 <TextView
                     android:id="@+id/tv_tsi_label"
@@ -346,7 +342,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="2.5mm"
-                    android:gravity="end"
+                    android:gravity="start"
                     tools:text="F800" />
             </LinearLayout>
         </LinearLayout>
@@ -356,13 +352,12 @@
             android:id="@+id/container_aid_arc_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/container_aid_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.11"
                 android:orientation="horizontal">
 
                 <TextView
@@ -383,11 +378,10 @@
 
             <LinearLayout
                 android:id="@+id/container_arc_field"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.99"
                 android:orientation="horizontal"
-                android:gravity="end">
+                android:gravity="start">
 
                 <TextView
                     android:id="@+id/tv_arc_label"
@@ -401,7 +395,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="2.5mm"
-                    android:gravity="end"
+                    android:gravity="start"
                     tools:text="00" />
             </LinearLayout>
         </LinearLayout>
