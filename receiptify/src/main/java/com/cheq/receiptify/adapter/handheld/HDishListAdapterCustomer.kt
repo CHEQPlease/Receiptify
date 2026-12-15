@@ -2,9 +2,15 @@ package com.cheq.receiptify.adapter.handheld
 
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.cheq.receiptify.data.Item
+import com.cheq.receiptify.data.ItemDetail
+import com.cheq.receiptify.data.ItemSaving
+import com.cheq.receiptify.databinding.LayoutHItemDetailBinding
+import com.cheq.receiptify.databinding.LayoutHItemSavingBinding
 import com.cheq.receiptify.databinding.LayoutHPurchasedItemsBinding
 import com.cheq.receiptify.utils.Utils
 
@@ -23,11 +29,48 @@ class HDishListAdapterCustomer(private val dishes: List<Item>) : RecyclerView.Ad
         holder.binding.tvItemDetails.text = Utils.getHTMLFormattedString(dish.description)
         holder.binding.tvPrice.text = "${dish.price}"
         holder.binding.tvQty.text = "${dish.quantity}"
+        bindSavings(holder, dish.savings.orEmpty())
+        bindDetails(holder, dish.details.orEmpty())
 
 //        if(dish.strikethrough){
 //            holder.binding.tvQty
 //        }
 
+    }
+
+    // Rows are recycled, so rebuild the saving lines on every bind.
+    private fun bindSavings(holder: ViewHolder, savings: List<ItemSaving>) {
+        val container = holder.binding.containerSavings
+        container.removeAllViews()
+        container.visibility = if (savings.isEmpty()) View.GONE else View.VISIBLE
+        addSavingRows(container, savings)
+    }
+
+    // When set, details replace the description: each block is followed by
+    // its own saving lines, e.g. a modifier's discount under that modifier.
+    private fun bindDetails(holder: ViewHolder, details: List<ItemDetail>) {
+        val container = holder.binding.containerDetails
+        container.removeAllViews()
+        container.visibility = if (details.isEmpty()) View.GONE else View.VISIBLE
+        holder.binding.rowItemDetails.visibility = if (details.isEmpty()) View.VISIBLE else View.GONE
+        val inflater = LayoutInflater.from(container.context)
+        details.forEach { detail ->
+            if (!detail.text.isNullOrEmpty()) {
+                val row = LayoutHItemDetailBinding.inflate(inflater, container, true)
+                row.tvDetailText.text = Utils.getHTMLFormattedString(detail.text)
+            }
+            addSavingRows(container, detail.savings.orEmpty())
+        }
+    }
+
+    private fun addSavingRows(container: LinearLayout, savings: List<ItemSaving>) {
+        val inflater = LayoutInflater.from(container.context)
+        savings.forEach { saving ->
+            val row = LayoutHItemSavingBinding.inflate(inflater, container, true)
+            row.tvSavingName.text = saving.name
+            row.tvSavingQty.text = saving.quantity
+            row.tvSavingPrice.text = saving.price
+        }
     }
 
     override fun getItemCount(): Int {

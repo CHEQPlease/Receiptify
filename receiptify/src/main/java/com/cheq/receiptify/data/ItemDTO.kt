@@ -42,4 +42,39 @@ data class Item(
      */
     @SerializedName("isReasonNote")
     val isReasonNote: Boolean = false,
+    /**
+     * Item-level savings (e.g. a drinks package) rendered by the customer dish
+     * adapters as smaller lines between the item row and its description.
+     * Nullable because Gson leaves it null when the key is absent.
+     */
+    @SerializedName("savings")
+    val savings: List<ItemSaving>? = null,
+    /**
+     * The description split into blocks, each followed by its own savings
+     * (e.g. a modifier's discount under that modifier). When set, the customer
+     * dish adapters print these instead of [description].
+     */
+    @SerializedName("details")
+    val details: List<ItemDetail>? = null,
+)
+
+/** One block of an item's description and the savings printed under it. */
+data class ItemDetail(
+    @SerializedName("text")
+    val text: String?,
+    @SerializedName("savings")
+    val savings: List<ItemSaving>? = null,
+)
+
+/**
+ * One item-level saving line: discount name, the quantity it applied to and
+ * the negative amount it took off the item (e.g. "CHEERS!", "1", "-$20.00").
+ */
+data class ItemSaving(
+    @SerializedName("name")
+    val name: String?,
+    @SerializedName("quantity")
+    val quantity: String?,
+    @SerializedName("price")
+    val price: String?,
 )

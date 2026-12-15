@@ -211,6 +211,11 @@
         />
 
 
+    <!-- Emv Info -->
+    <include
+        android:id="@+id/include_emv_info"
+        layout="@layout/layout_h_emv_info" />
+
     <!-- Support Information-->
     <TextView
         android:id="@+id/tv_support_info"
