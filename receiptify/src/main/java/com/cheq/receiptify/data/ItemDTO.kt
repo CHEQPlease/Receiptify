@@ -49,6 +49,21 @@ data class Item(
      */
     @SerializedName("savings")
     val savings: List<ItemSaving>? = null,
+    /**
+     * The description split into blocks, each followed by its own savings
+     * (e.g. a modifier's discount under that modifier). When set, the customer
+     * dish adapters print these instead of [description].
+     */
+    @SerializedName("details")
+    val details: List<ItemDetail>? = null,
+)
+
+/** One block of an item's description and the savings printed under it. */
+data class ItemDetail(
+    @SerializedName("text")
+    val text: String?,
+    @SerializedName("savings")
+    val savings: List<ItemSaving>? = null,
 )
 
 /**

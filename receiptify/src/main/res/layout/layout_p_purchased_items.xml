@@ -59,6 +59,7 @@
         tools:visibility="visible" />
 
     <LinearLayout
+        android:id="@+id/row_item_details"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
@@ -84,5 +85,15 @@
             android:layout_weight="2.5" />
 
     </LinearLayout>
+
+    <!-- Replaces row_item_details when Item.details is set: one
+         layout_p_item_detail row per block, each followed by its
+         layout_p_item_saving rows. -->
+    <LinearLayout
+        android:id="@+id/container_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone" />
 
 </LinearLayout>
