@@ -6,7 +6,7 @@
     tools:ignore="InOrMmUsage"
     >
 
-    <!-- Same column weights as layout_p_purchased_items, at ~0.75x the item name size. -->
+    <!-- Same column weights as layout_p_purchased_items, at the modifier text size of layout_p_item_detail. -->
     <TextView
         android:id="@+id/tv_saving_name"
         android:layout_width="0dp"
@@ -14,7 +14,7 @@
         android:layout_weight="4.5"
         android:paddingRight="3mm"
         tools:text="CHEERS!"
-        android:textSize="2.5mm" />
+        android:textSize="3mm" />
 
     <TextView
         android:id="@+id/tv_saving_qty"
@@ -24,7 +24,7 @@
         tools:text="1"
         android:gravity="end"
         android:layout_weight="1"
-        android:textSize="2.5mm" />
+        android:textSize="3mm" />
 
     <TextView
         android:id="@+id/tv_saving_price"
@@ -33,6 +33,6 @@
         tools:text="-$20.00"
         android:gravity="end"
         android:layout_weight="2.5"
-        android:textSize="2.5mm" />
+        android:textSize="3mm" />
 
 </LinearLayout>
