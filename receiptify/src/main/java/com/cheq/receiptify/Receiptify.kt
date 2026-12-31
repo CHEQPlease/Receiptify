@@ -34,6 +34,7 @@ import com.cheq.receiptify.adapter.pos.PTipsPerRevenueCenterListAdapter
 import com.cheq.receiptify.data.ReceiptDTO
 import com.cheq.receiptify.data.EMVInfoDTO
 import com.cheq.receiptify.databinding.LayoutHCustomerKioskReceiptBinding
+import com.cheq.receiptify.databinding.LayoutHEmvInfoBinding
 import com.cheq.receiptify.databinding.LayoutHCustomerPosReceiptBinding
 import com.cheq.receiptify.databinding.LayoutHCustomerSplitReceiptBinding
 import com.cheq.receiptify.databinding.LayoutHCustomerTotalSplitReceiptBinding
@@ -571,6 +572,9 @@ object Receiptify {
             binding.tvRefunded.visibility = View.GONE
         }
 
+        // Add EMV Info if available
+        addEMVInfo(receiptDTO.emvInfo, binding.includeEmvInfo)
+
         customerReceipt.measure( View.MeasureSpec.makeMeasureSpec(handheldPaperWidth, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         customerReceipt.layout(0, 0, customerReceipt.measuredWidth, customerReceipt.measuredHeight)
 
@@ -812,6 +816,9 @@ object Receiptify {
             binding.tvPoweredBy.visibility = View.VISIBLE
             binding.tvCompanyName.visibility = View.VISIBLE
         }
+
+        // Add EMV Info if available
+        addEMVInfo(receiptDTO.emvInfo, binding.includeEmvInfo)
 
         receipt.measure(
             View.MeasureSpec.makeMeasureSpec(
@@ -1211,6 +1218,9 @@ object Receiptify {
             binding.tvPoweredBy.visibility = View.VISIBLE
             binding.tvCompanyName.visibility = View.VISIBLE
         }
+
+        // Add EMV Info if available
+        addEMVInfo(receiptDTO.emvInfo, binding.includeEmvInfo)
 
         receipt.measure(
             View.MeasureSpec.makeMeasureSpec(
@@ -1820,6 +1830,15 @@ object Receiptify {
         receipt.layout(0, 0, receipt.measuredWidth, receipt.measuredHeight)
 
         return Utils.generateBitmap(receipt, TargetPlatform.POS, highQuality = true)
+    }
+
+    /**
+     * The handheld EMV block. [LayoutHEmvInfoBinding] has the same views and
+     * IDs as the POS one, only sized for handheld paper, so the POS binder
+     * fills it.
+     */
+    private fun addEMVInfo(emvInfo: EMVInfoDTO?, emvBinding: LayoutHEmvInfoBinding) {
+        addEMVInfo(emvInfo, LayoutPEmvInfoBinding.bind(emvBinding.root))
     }
 
     private fun addEMVInfo(emvInfo: EMVInfoDTO?, emvBinding: LayoutPEmvInfoBinding) {
